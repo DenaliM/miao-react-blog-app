@@ -43,13 +43,13 @@ export default function LoginPage() {
   return (
     <main className="login-page">
       <div className="login-card">
-        <p classname="eyebrow">WELCOME BACK</p>
+        <p className="eyebrow">WELCOME BACK</p>
         <h1>Login to My Blog</h1>
         <p className="login-description">Enter your username and password to continue.</p>
         
         <form onSubmit={handleSubmit}>
           <label htmlFor="username">Username</label>
-          <input id="username" type="text" value={username} onChange={(event) => setUsername(event,target.value)} placeholder="Enter your username" required />
+          <input id="username" type="text" value={username} onChange={(event) => setUsername(event.target.value)} placeholder="Enter your username" required />
           <label htmlFor="password">Password</label>
           <input id="password" type="password" value={password} onChange={(event) => setPassword(event.target.value)} placeholder="Enter your password" required />
 
