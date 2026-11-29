@@ -14,24 +14,24 @@ export function AuthProvider({ children }) {
     if (!cleanUsername || !password.trim()) {
       return { success: false, message: "Please enter both a username and password."};
     }
-  }
   
-  const loggedInUser = { username: cleanUsername};
+    const loggedInUser = { username: cleanUsername };
 
-  setUser(loggedInUser);
+    setUser(loggedInUser);
 
-  localStorage.setItem("blog-user", JSON.stringify(loggedInUser));
+    localStorage.setItem("blog-user", JSON.stringify(loggedInUser));
 
-  return { success: true };
+    return { success: true };
+  }
+
+  function logout() {
+    setUser(null);
+
+    localStorage.removeItem("blog-user");
+  }
+
+  return (<AuthContext.Provider value={{ user, login, logout }}>{children}</AuthContext.Provider>);
 }
-
-function logout() {
-  setUser(null);
-
-  localStorage.removeItem("blog-user");
-}
-
-return (<AuthContext.Provider value={{ user, login, logout }}>{children}</AuthContext.Provider>);
 
 export function useAuth() {
   return useContext(AuthContext);
