@@ -1,13 +1,15 @@
 import { useState } from "react";
+import { Link } from "react-router";
 import { MessageCircle, Send } from "lucide-react";
+import { useAuth } from "../context/AuthContext.jsx";
 
 export default function CommentSection({
   comments,
   onAddComment,
 }) {
-  const [name, setName] = useState("");
+  const { user } = useAuth();
+  
   const [commentText, setCommentText] = useState("");
-
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
@@ -15,12 +17,11 @@ export default function CommentSection({
   async function handleSubmit(event) {
     event.preventDefault();
 
-    const cleanedName = name.trim();
     const cleanedComment = commentText.trim();
 
     // Makes sure there is no errors when submitting
-    if (!cleanedName || !cleanedComment) {
-      setError("Please enter your name and a comment.");
+    if (!cleanedComment) {
+      setError("Please enter a comment.");
       return;
     }
 
@@ -29,11 +30,9 @@ export default function CommentSection({
       setError("");
       setSuccess("");
 
-      await onAddComment(cleanedName, cleanedComment);
+      await onAddComment(user.username, cleanedComment);
 
-      setName("");
       setCommentText("");
-
       setSuccess("Your comment was submitted successfully!");
 
     } catch (error) {
@@ -55,50 +54,43 @@ export default function CommentSection({
         </span>
       </div>
 
-      <form
-        className="comment-form"
-        onSubmit={handleSubmit}
-      >
-        <label htmlFor="comment-name">
-          Your name
-        </label>
+      {user ? (
+        <form className="comment-form" onSubmit={handleSubmit}>
+          <p> Commemnting as <strong>{user.username}</strong></p>
+          <label htmlFor="comment-input">
+            Your comment
+          </label>
 
-        <input
-          id="comment-name"
-          type="text"
-          value={name}
-          onChange={(event) => setName(event.target.value)}
-          placeholder="Enter your name"
-          required
-        />
+          <textarea
+            id="comment-input"
+            value={commentText}
+            onChange={(event) => setCommentText(event.target.value)}
+            placeholder="Share your thoughts..."
+            maxLength={500}
+            rows={4}
+            required
+          />
 
-        <label htmlFor="comment-input">
-          Your comment
-        </label>
+          <button
+            type="submit"
+            disabled={
+              submitting ||
+              !commentText.trim()
+            }
+          >
+            {submitting ? "Submitting..." : "Submit"}
 
-        <textarea
-          id="comment-input"
-          value={commentText}
-          onChange={(event) => setCommentText(event.target.value)}
-          placeholder="Share your thoughts..."
-          maxLength={500}
-          rows={4}
-          required
-        />
-
-        <button
-          type="submit"
-          disabled={
-            submitting ||
-            !name.trim() ||
-            !commentText.trim()
-          }
-        >
-          {submitting ? "Submitting..." : "Submit"}
-
-          <Send size={15} />
-        </button>
-      </form>
+            <Send size={15} />
+          </button>
+        </form>
+      ) : (
+        <div className="login-to-comment">
+          <p>you must be logged in to leave a comment.</p>
+          <Link to="/login">
+            Login to Comment
+          </Link>
+        </div>
+      )}
 
       {error && (
         <p className="error-message">{error}</p>
