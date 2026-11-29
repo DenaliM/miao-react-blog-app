@@ -49,7 +49,7 @@ export default function HomePage() {
               Share your thoughts and join the conversation
               through comments.
             </p>
-          </div>"
+          </div>
 
           <div className="feature-card">
             <span className="feature-icon">🌱</span>
