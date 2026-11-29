@@ -23,13 +23,16 @@ export function AuthProvider({ children }) {
   localStorage.setItem("blog-user", JSON.stringify(loggedInUser));
 
   return { success: true };
+}
 
-  function logout() {
-    setUser(null);
+function logout() {
+  setUser(null);
 
-    localStorage.removeItem("blog-user");
-  }
+  localStorage.removeItem("blog-user");
+}
 
-  return (<AuthContext.Provider value={{user, login, logout}}>{children}</AuthContext.Provider>);
+return (<AuthContext.Provider value={{ user, login, logout }}>{children}</AuthContext.Provider>);
 
+export function useAuth() {
+  return useContext(AuthContext);
 }
